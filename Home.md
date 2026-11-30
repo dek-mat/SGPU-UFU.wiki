@@ -1,4 +1,4 @@
-# Sistema de Gestão de Patrimônio Unificado - UFU (SGPU-UFU)
+![alt](url)# Sistema de Gestão de Patrimônio Unificado - UFU (SGPU-UFU)
 
 ![Logo do SGPU-UFU](<img width="1280" height="1280" alt="Ufu_logo svg" src="https://github.com/user-attachments/assets/956e7119-acc4-4914-8423-f23c20f09618" />)
 
@@ -30,7 +30,7 @@ Diante desse cenário, o projeto foi idealizado para unificar essas operações 
 
 ### Tela Inicial — Consulta de Patrimônio e Históricos
 ![Tela de Consulta de Patrimônio](<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3ba92875-d1ae-4b4c-8ea1-373467061a5d" />)
-
+<img width="1348" height="768" alt="image" src="https://github.com/user-attachments/assets/63a9a6ad-22d8-4919-8bf0-108f499a456a" />
 ### Sistema de Manutenção de Equipamentos (Consulta e Abertura de P.S.M.)
 ![Tela de Consulta de Manutenções](<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/717f5890-6b6d-42fe-81da-20bdd239a724" /> )
 ![Formulário de Solicitação de Manutenção](<img width="1349" height="750" alt="image" src="https://github.com/user-attachments/assets/90a1821f-e035-4ff1-9018-c4ec43ccb6f5" />)
