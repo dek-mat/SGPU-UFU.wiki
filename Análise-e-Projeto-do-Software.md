@@ -1,6 +1,6 @@
 # Análise e Projeto do Software
 
-Esta seção detalha a arquitetura do **SGPU-UFU**, a infraestrutura de implantação, o fluxo de comunicação entre camadas, a decomposição modular de componentes, a modelagem UML das entidades de domínio, o esquema relacional do banco de dados, a evolução das interfaces e as propriedades de projeto aplicadas no código-fonte.
+Esta seção detalha a arquitetura do **SGPU-UFU**, a decomposição modular dos componentes, a modelagem UML das entidades de domínio e o esquema relacional do banco de dados.
 
 ---
 
@@ -50,75 +50,7 @@ flowchart TB
     BizLogic <-- "SQL Parametrizado & Transações" --> DBModule
 ```
 
-### 1.3. Diagrama de Implantação (*Deployment*)
-
-Como o sistema utiliza banco de dados embarcado em arquivo único e servidor web em Node.js, sua implantação dispensa servidores externos de banco de dados, operando de forma autocontida na estação de trabalho ou servidor departamental:
-
-```mermaid
-flowchart LR
-    subgraph EstacaoCliente["Estação do Usuário"]
-        Browser["Navegador Web<br/>(HTML5 / CSS3 / JS)"]
-    end
-
-    subgraph ServidorAplicacao["Host da Aplicação (localhost:3000)"]
-        subgraph NodeEnv["Node.js Runtime"]
-            ExpressApp["server.js<br/>(Servidor HTTP & API REST)"]
-            DBDriver["database.js<br/>(Driver sqlite3)"]
-            StaticDir["public/<br/>(HTML, CSS, JS, Assets)"]
-        end
-        SQLiteStorage[("sgpu_ufu.db<br/>(Arquivo SQLite Local)")]
-    end
-
-    Browser <-- "HTTP / TCP (Porta 3000)" --> ExpressApp
-    ExpressApp --> StaticDir
-    ExpressApp --> DBDriver
-    DBDriver <-- "I/O Sistema de Arquivos" --> SQLiteStorage
-```
-
-### 1.4. Fluxo de Comunicação (Diagrama de Sequência)
-
-O diagrama abaixo ilustra dois fluxos críticos do sistema: (1) a **consulta agregada de patrimônio**, em que uma única requisição retorna os dados do bem e seus históricos completos, e (2) o **registro transacional de T.B.P.**, garantindo consistência entre a solicitação e os bens vinculados.
-
-```mermaid
-sequenceDiagram
-    actor U as Usuario
-    participant F as Frontend
-    participant S as Servidor
-    participant D as BancoSQLite
-
-    Note over U,D: Fluxo 1 - Consulta Unificada de Patrimonio
-    U->>F: Informa N Patrimonial ou Cod de Barras
-    F->>S: GET /api/patrimonio/numero/:nPatrimonial
-    S->>D: SELECT * FROM patrimonio WHERE nPatrimonial = ?
-    D-->>S: Dados do patrimonio
-    S->>D: SELECT * FROM psm WHERE nPatrimonial = ?
-    D-->>S: Lista de manutencoes (P.S.M.)
-    S->>D: SELECT t.* FROM tbp JOIN tbp_patrimonio WHERE nPatrimonial = ?
-    D-->>S: Lista de transferencias e baixas (T.B.P.)
-    S-->>F: HTTP 200 JSON (patrimonio, manutencoes, transferencias)
-    F-->>U: Renderiza ficha detalhada e tabelas de historico
-
-    Note over U,D: Fluxo 2 - Registro Transacional de Transferencia ou Baixa
-    U->>F: Preenche formulario, adiciona N bens e clica em Salvar
-    F->>S: POST /api/tbp (JSON com dados + lista de bens)
-    S->>D: BEGIN TRANSACTION
-    S->>D: INSERT INTO tbp (...)
-    D-->>S: Retorna nTBP gerado (lastID)
-    loop Para cada bem na lista
-        S->>D: INSERT INTO tbp_patrimonio (nTBP, nPatrimonial)
-    end
-    alt Sucesso em todas as insercoes
-        S->>D: COMMIT
-        S-->>F: HTTP 201 JSON (mensagem, nTBP)
-        F-->>U: Atualiza cabecalho com T.B.P. e exibe confirmacao
-    else Falha de integridade ou banco
-        S->>D: ROLLBACK
-        S-->>F: HTTP 500 JSON (mensagem de erro)
-        F-->>U: Exibe alerta de erro sem gravar dados parciais
-    end
-```
-
-### 1.5. Especificação da API REST
+### 1.3. Especificação da API REST
 
 | Método | Rota | Parâmetros / Corpo | Responsabilidade | Status HTTP |
 | :--- | :--- | :--- | :--- | :--- |
@@ -255,7 +187,7 @@ classDiagram
 
 No banco de dados `sgpu_ufu.db`, a cardinalidade **N:N** entre `tbp` e `patrimonio` foi resolvida por meio da tabela associativa `tbp_patrimonio` com chave primária composta `(nTBP, nPatrimonial)` e políticas explícitas de integridade referencial:
 
-* **`ON DELETE CASCADE` em `nTBP`:** Caso uma solicitação T.B.P. seja removida, seus vínculos na tabela associativa são limpos automaticamente.
+* **`ON DELETE CASCADE` em `nTBP`:** Caso uma solicitação T.B.P. seja removida, seus vínculos na tabela associativa são limpos automaticamente[cite: 17].
 * **`ON DELETE RESTRICT` em `nPatrimonial`:** Impede que um bem patrimonial seja excluído do cadastro principal enquanto possuir histórico de movimentação vinculado, preservando a rastreabilidade administrativa.
 
 ```mermaid
@@ -323,5 +255,3 @@ erDiagram
     TBP ||--|{ TBP_PATRIMONIO : "possui"
     PATRIMONIO ||--o{ TBP_PATRIMONIO : "vinculado_em"
 ```
-
----
