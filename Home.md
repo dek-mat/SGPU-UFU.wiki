@@ -1,6 +1,9 @@
-![alt](url)# Sistema de Gestão de Patrimônio Unificado - UFU (SGPU-UFU)
 
-<img width="120" height="120" alt="Ufu_logo svg" src="https://github.com/user-attachments/assets/956e7119-acc4-4914-8423-f23c20f09618" />
+# Sistema de Gestão de Patrimônio Unificado - UFU (SGPU-UFU)
+
+<p align="center">
+  <img width="120" height="120" alt="Ufu_logo svg" src="https://github.com/user-attachments/assets/956e7119-acc4-4914-8423-f23c20f09618" />
+</p>
 
 ## 1. Visão Geral do Sistema
 
