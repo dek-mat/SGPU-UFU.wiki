@@ -187,7 +187,7 @@ classDiagram
 
 No banco de dados `sgpu_ufu.db`, a cardinalidade **N:N** entre `tbp` e `patrimonio` foi resolvida por meio da tabela associativa `tbp_patrimonio` com chave primária composta `(nTBP, nPatrimonial)` e políticas explícitas de integridade referencial:
 
-* **`ON DELETE CASCADE` em `nTBP`:** Caso uma solicitação T.B.P. seja removida, seus vínculos na tabela associativa são limpos automaticamente[cite: 17].
+* **`ON DELETE CASCADE` em `nTBP`:** Caso uma solicitação T.B.P. seja removida, seus vínculos na tabela associativa são limpos automaticamente.
 * **`ON DELETE RESTRICT` em `nPatrimonial`:** Impede que um bem patrimonial seja excluído do cadastro principal enquanto possuir histórico de movimentação vinculado, preservando a rastreabilidade administrativa.
 
 ```mermaid
