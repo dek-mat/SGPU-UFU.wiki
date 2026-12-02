@@ -17,12 +17,13 @@ As principais funcionalidades do sistema incluem:
 
 ## 2. Motivação
 
-A escolha pelo desenvolvimento do **SGPU-UFU** nasceu da vivência prática na rotina administrativa do setor de gestão de patrimônio dentro da própria UFU (na Faculdade de Gestão e Negócios — FAGEN). No cotidiano das unidades acadêmicas e administrativas, o controle de equipamentos envolve consultas cadastrais, solicitações de reparo (DIMAN), remanejamento de bens entre salas ou faculdades (DIPAT) e recolhimento de materiais ociosos (DICDE) por meio de fluxos fragmentados e preenchimentos manuais suscetíveis a inconsistências.
+Para contextualizar, atualmente estagio em uma das unidades acadêmicas da Universidade Federal de Uberlândia (UFU), na Faculdade de Gestão e Negócios (FAGEN), especificamente no setor de patrimônio da unidade em questão. Lá sou responsável por auxiliar em todo o ciclo de vida dos bens patrimoniais detidos pela unidade, acompanhando desde a chegada (via documentação SEI), controle de responsabilidades, consultas (S.T.P.), solicitações de reparos (P.S.M.), remanejamento (T.B.P.) e possíveis baixas (T.B.P.).
 
-Diante desse cenário, o projeto foi idealizado para unificar essas operações em um único ambiente web, oferecendo:
+Diante disso, o SGPU-UFU nasce a partir de uma necessidade de unificar todas as ferramentas que utilizamos no dia a dia, cenário esse que não acontece hoje, pois cada tipo de demanda é destinado a um sistema web diferente, sendo o Sistema de Manutenção ao Equipamento (SME), Sistema de Transferência Patrimonial (STP) e o próprio SEI. Ao final desse projeto, espero poder centralizar todos em uma única aplicação, oferecendo: 
 * **Rastreabilidade centralizada:** visualização imediata de todo o histórico de manutenções e transferências de um patrimônio em uma única tela.
 * **Prevenção de erros operacionais:** preenchimento automático dos dados do bem nos formulários e validação automática de regras patrimoniais (como impedir a mistura de centros de custo distintos em uma mesma T.B.P. ou a duplicidade de itens na lista).
 * **Agilidade no atendimento administrativo:** padronização das informações de coleta, entrega e responsáveis, facilitando a comunicação entre as unidades solicitantes e os setores centrais de patrimônio e manutenção.
+
 
 ---
 
