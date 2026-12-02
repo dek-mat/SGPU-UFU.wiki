@@ -73,4 +73,5 @@ Ao longo das quatro iterações, o planejamento buscou equilibrar o desenvolvime
 ### Avaliação da Execução
 
 **Todo o escopo planejado inicialmente foi 100% executado.** Todas as 6 histórias de usuário concebidas no início do projeto estão operacionais e integradas ao banco de dados `sgpu_ufu.db`, e a adição das histórias técnicas durante o decorrer das sprints garantiu rastreabilidade completa sobre o trabalho de engenharia realizado no servidor e na camada de dados.
-**Importante ressaltar que o projeto SGPU-UFU, é originalmente um trabalho de outra disciplina, Desenvolvimento Web I (FACOM32603), onde algumas funcionalidades do sistema já estavam prontas antes mesmo do Scrum ser considerado no desenvolvimento do mesmo, logo, algumas Sprints foram feitas de forma retroativa.
+
+Importante ressaltar que o projeto SGPU-UFU, é originalmente um trabalho de outra disciplina, **Desenvolvimento Web I (FACOM32603)**, onde algumas funcionalidades do sistema já estavam prontas antes mesmo do Scrum ser considerado no desenvolvimento do mesmo, logo, algumas Sprints foram feitas de forma retroativa.
