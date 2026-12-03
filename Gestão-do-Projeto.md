@@ -45,13 +45,6 @@ Abaixo estão os números consolidados do gerenciamento do projeto extraídos do
 
 ### Evidências do Jira (Scrum Board e Gráficos Burndown)
 
-#### Visão Geral do Backlog e Scrum Board
-![Scrum Board Jira](COLE_AQUI_O_PRINT_DO_SCRUM_BOARD_JIRA)
-
-#### Gráficos Burndown das Sprints
-![Burndown Sprint 1 e 2](COLE_AQUI_O_PRINT_BURNDOWN_S1_S2)
-![Burndown Sprint 3 e 4](COLE_AQUI_O_PRINT_BURNDOWN_S3_S4)
-
 ---
 
 ## 4. Análise de Transbordos de Tarefas
