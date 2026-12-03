@@ -43,8 +43,6 @@ Abaixo estão os números consolidados do gerenciamento do projeto extraídos do
 * **Total Geral de Itens de Trabalho (*Work Items*):** 41 itens
 * **Percentual de Conclusão:** 100% (12/12 histórias e 29/29 subtarefas concluídas)
 
-### Evidências do Jira (Scrum Board e Gráficos Burndown)
-
 ---
 
 ## 4. Análise de Transbordos de Tarefas
